@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Dive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly group scoreboard, tidy enough that nobody argues about the numbers
+   IDEA: a dive log. The day's board sits in deep water; the seven games are the stops below
+   PICTURE: the live leaderboard itself, large, inside the ocean band
+   COLOUR and TYPE: deep sea teal, krill coral accent, sea-foam support; Baloo 2 for numbers and titles, Nunito for text
+   LAYOUT: ocean band (title, board), wave edge, white band of game cards, scoring notes last */
+:root{color-scheme:light dark;
+  --sea:light-dark(#0d4a57,#06232b);--sea2:light-dark(#09343e,#031419);
+  --foam:#9fe6d6;--coral:#ff6b4a;--on:#eafaf6;--onm:#a9d3cc;
+  --bg:light-dark(#ffffff,#0a1316);--ink:light-dark(#0b2a31,#e3f1ef);--mute:light-dark(#4b666c,#9db6b3);
+  --card:light-dark(#f1f9f7,#11232a);--line:light-dark(#d3e8e3,#21383e);--btn:light-dark(#0d4a57,#1d6a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,56px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:30px;font-weight:800}h3{font-size:22px;font-weight:800}
+button,input{font:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sea{background:linear-gradient(180deg,var(--sea),var(--sea2));color:var(--on);position:relative;padding-bottom:72px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:48px;display:block}.wave path{fill:var(--bg)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.sub{margin:6px 0 0;color:var(--onm)}
+.panel{--panel:light-dark(#0c4350,#06232b);background:var(--panel);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:clamp(14px,2.4vw,24px)}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.tabs{display:flex;background:rgba(0,0,0,.22);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:var(--onm);padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--foam);color:#06303a}
+.day{display:flex;align-items:center;gap:6px;font-weight:700}
+.day button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:none;color:var(--on);cursor:pointer;font-size:20px}
+.day button:disabled{opacity:.3;cursor:default}
+.chip{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--onm);white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:#8aa}
+.chip.live i{background:#3ee29a;animation:pulse 2s infinite}.chip.warn i{background:#ffc04a}.chip.bad i{background:var(--coral)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(62,226,154,.18)}}
+@media(prefers-reduced-motion:reduce){.chip.live i{animation:none}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.board th{font-size:13px;font-weight:700;color:var(--onm);text-align:right;padding:6px 8px;white-space:nowrap}
+.board th:nth-child(2){text-align:left}
+.board td{padding:10px 8px;border-top:1px solid rgba(255,255,255,.1);text-align:right;vertical-align:middle;white-space:nowrap}
+.board td.pl{text-align:left;font-weight:800;font-size:17px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.board .pl,.board th:nth-child(2){position:sticky;left:0;background:var(--panel)}
+.board tr.me td{background:light-dark(#1a5a66,#103a43)}
+.rk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);font-weight:800}
+.rk.r1{background:var(--coral);color:#fff}
+.g b{display:block;font-family:"Baloo 2",sans-serif;font-size:19px;line-height:1}.g small{color:var(--onm);font-size:13px}
+.g.none{color:rgba(255,255,255,.25)}
+.tot{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:2px 12px;font:800 20px/1.4 "Baloo 2",sans-serif}
+.empty{padding:28px 8px;color:var(--onm);text-align:center}
+.pf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.pf p{margin:0;color:var(--onm)}
+.ghost{border:1px solid rgba(255,255,255,.3);background:none;color:var(--on);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.who{color:var(--onm);font-size:15px}.who b{color:var(--on)}
+.gh2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.namef{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.namef label{font-weight:800}
+input{font-size:16px;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.namef input{width:200px}
+.btn{height:44px;border:0;border-radius:12px;padding:0 18px;background:var(--btn);color:#fff;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.link{border:0;background:none;color:var(--coral);font-weight:800;cursor:pointer;padding:8px;min-height:44px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 18px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.game.done{border-color:var(--foam)}
+.gt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.play{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--coral);color:var(--coral);font-weight:800;text-decoration:none;white-space:nowrap}
+.play:hover{background:var(--coral);color:#fff}
+.game p{margin:0}.rule{font-size:14px;color:var(--mute)}
+.game form{margin-top:auto;display:grid;gap:6px;padding-top:6px}
+.game label{font-size:14px;font-weight:800}
+.row{display:flex;gap:8px}.row input{flex:1}
+.dnf{justify-self:start;border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px;font-size:14px}
+.st{font-size:14px;color:var(--mute);min-height:1.5em}.st.ok{color:light-dark(#0b7a5a,#6fe3b8)}.st.err{color:var(--coral)}
+.how{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px;margin-top:12px;color:var(--mute)}
+.cols p{margin:0 0 12px;max-width:62ch}.cols b{color:var(--ink)}
+@media(max-width:600px){.chip{margin-left:0;width:100%}.namef input{width:100%}.namef{width:100%}.board td.pl{max-width:130px}}
+</style>
+</head>
+<body>
+<header class="sea band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Daily Dive</h1>
+        <p class="sub" id="reset">Seven daily games, one board.</p>
+      </div>
+    </div>
+    <section class="panel" aria-label="Leaderboard">
+      <div class="ph">
+        <div class="tabs" role="tablist">
+          <button role="tab" id="t-today" aria-selected="true">Today</button>
+          <button role="tab" id="t-all" aria-selected="false">All time</button>
+        </div>
+        <div class="day" id="daynav">
+          <button id="prev" aria-label="Previous day">&lsaquo;</button>
+          <span id="daylbl"></span>
+          <button id="next" aria-label="Next day">&rsaquo;</button>
+        </div>
+        <span class="chip" id="status"><i></i><span>Starting&hellip;</span></span>
+      </div>
+      <div class="scroll" id="board"></div>
+      <div class="pf"><p id="champ"></p><button class="ghost" id="copy">Copy results for the group chat</button></div>
+    </section>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C180 48 360 0 540 18S900 48 1080 22S1320 6 1440 20V48H0Z"/></svg>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="gh2"><h2>Today&rsquo;s games</h2><div id="namebox"></div></div>
+    <p class="note" id="banner" hidden></p>
+    <div class="games" id="games"></div>
+  </div>
+</main>
+
+<section class="band how">
+  <div class="wrap">
+    <h2>How scoring works</h2>
+    <div class="cols">
+      <p>Every game is worth up to <b>100 points</b> a day. The best result in the group gets 100, and everyone else gets a share by how close they came: 600 when the best was 700 earns 86. For time and guesses, less is better, so 4 guesses when the best was 3 earns 75. Gave up or X/6 earns 0.</p>
+      <p>Your daily total is out of <b>700</b>. All time adds up every day you&rsquo;ve played, and you get a win for the top total on any day at least two people played.</p>
+      <p id="resetnote">The day rolls over at midnight UTC, when Otto, Krillocity and Noillirk reset. Use the same name every day so your points add up.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+/* ---- Setup: paste your Firebase web config here to share the board with friends.
+   Leave databaseURL empty to keep scores on this device only. ---- */
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  appId: ""
+};
+const ROOT = "dive"; // change this to start a separate board in the same database
+
+const GAMES = [
+  {id:"krillion",name:"Krillion",url:"https://krillion.io/",blurb:"Seven prompts a day. Rare answers sink you deeper.",label:"Depth reached",ph:"e.g. 420",better:"high",rule:"Deeper is better"},
+  {id:"otto",name:"Find Otto",url:"https://playdaily.org/otto",blurb:"Spot Otto in the crowd. Wrong taps add 10 s, hints add 60 s.",label:"Time",ph:"m:ss, e.g. 1:23",better:"low",rule:"Faster is better",dnf:"Gave up"},
+  {id:"krillocity",name:"Krillocity",url:"https://playdaily.org/krillocity",blurb:"Daily race: as many answers as you can in 30 seconds a prompt.",label:"Distance (m)",ph:"e.g. 18400",better:"high",max:50000,rule:"Further is better",unit:" m"},
+  {id:"noillirk",name:"Noillirk",url:"https://playdaily.org/noillirk",blurb:"Guess the answer most people would give, seven times.",label:"Points",ph:"out of 700",better:"high",max:700,rule:"Higher is better, max 700"},
+  {id:"nerdle",name:"Nerdle",url:"https://nerdlegame.com/",blurb:"Find the hidden calculation in six guesses.",label:"Guesses",ph:"1 to 6",better:"low",min:1,max:6,int:true,rule:"Fewer guesses is better",dnf:"X/6"},
+  {id:"chainle",name:"Chainle",url:"https://chainle.io/",blurb:"Five rounds of word links, up to 1,000 points each.",label:"Points",ph:"out of 5000",better:"high",max:5000,rule:"Higher is better, max 5,000"},
+  {id:"perceptle",name:"Perceptle",url:"https://perceptle.io/",blurb:"Five quick perception tests, averaged out of 100.",label:"Score",ph:"out of 100",better:"high",max:100,rule:"Higher is better, max 100"}
+];
+const GID = new Set(GAMES.map(g => g.id));
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const utcDay = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
+const shiftDay = (d, n) => utcDay(Date.parse(d + "T12:00:00Z") + n * 864e5);
+const dayName = d => new Date(d + "T12:00:00Z").toLocaleDateString(undefined, {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"});
+const keyOf = n => {
+  let k = n.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  if (!k) { let h = 7; for (const ch of n.trim()) h = (h * 31 + ch.codePointAt(0)) >>> 0; k = "p" + h.toString(36); }
+  return k.slice(0, 40);
+};
+const fmtTime = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const fmt = (g, v) => v === "dnf" ? g.dnf : g.id === "otto" ? fmtTime(v) : g.id === "nerdle" ? v + "/6" : v.toLocaleString() + (g.unit || "");
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th","st","nd","rd"][n % 10] || "th");
+
+let me = store.get("dd.name", "");
+let days = store.get("dd.days", {});     // {day:{key:{name,scores,updated}}}
+let pending = store.get("dd.pending", {}); // {"day/key": body} not yet synced
+let tab = "today", today = utcDay(), viewDay = today;
+let fb = null, online = false, mode = FIREBASE_CONFIG.databaseURL ? "connecting" : "solo", synced = false;
+
+function cleanScores(s) {
+  const out = {};
+  if (s && typeof s === "object") for (const [k, v] of Object.entries(s)) {
+    if (!GID.has(k)) continue;
+    if (v === "dnf" || (typeof v === "number" && isFinite(v) && v >= 0)) out[k] = v;
+  }
+  return out;
+}
+function sanitize(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [d, ppl] of Object.entries(raw)) {
+    if (!DAY_RE.test(d) || !ppl || typeof ppl !== "object") continue;
+    for (const [k, e] of Object.entries(ppl)) {
+      if (!e || typeof e.name !== "string" || !e.name.trim()) continue;
+      (out[d] = out[d] || {})[k] = {name: e.name.trim().slice(0, 40), scores: cleanScores(e.scores), updated: +e.updated || 0};
+    }
+  }
+  return out;
+}
+function withPending() {
+  const out = {};
+  for (const d in days) out[d] = {...days[d]};
+  for (const [p, b] of Object.entries(pending)) { const [d, k] = p.split("/"); (out[d] = out[d] || {})[k] = b; }
+  return out;
+}
+function persist() { store.set("dd.days", days); store.set("dd.pending", pending); }
+
+function dayBoard(all, d) {
+  const ppl = Object.entries(all[d] || {}).map(([key, e]) => ({key, name: e.name, raw: {}, pts: {}, total: 0, played: 0, e}));
+  for (const g of GAMES) {
+    const nums = ppl.map(p => p.e.scores[g.id]).filter(v => typeof v === "number" && (g.better === "high" || v > 0));
+    const best = nums.length ? (g.better === "high" ? Math.max(...nums) : Math.min(...nums)) : null;
+    for (const p of ppl) {
+      const v = p.e.scores[g.id];
+      if (v === undefined) continue;
+      let pts = 0;
+      if (v !== "dnf" && best !== null) pts = g.better === "high" ? (best > 0 ? Math.round(100 * v / best) : 0) : (v > 0 ? Math.round(100 * best / v) : 0);
+      p.raw[g.id] = v; p.pts[g.id] = pts; p.total += pts; p.played++;
+    }
+  }
+  const list = ppl.filter(p => p.played).sort((a, b) => b.total - a.total || b.played - a.played || a.name.localeCompare(b.name));
+  list.forEach((p, i) => p.rank = i && p.total === list[i - 1].total ? list[i - 1].rank : i + 1);
+  return list;
+}
+function allTime(all) {
+  const agg = {};
+  for (const d of Object.keys(all).sort()) {
+    const b = dayBoard(all, d), top = b.length ? b[0].total : 0;
+    for (const p of b) {
+      const a = agg[p.key] = agg[p.key] || {key: p.key, name: p.name, total: 0, days: 0, wins: 0};
+      a.total += p.total; a.days++; a.name = p.name;
+      if (b.length > 1 && p.total === top && top > 0) a.wins++;
+    }
+  }
+  const list = Object.values(agg).sort((a, b) => b.total - a.total || b.wins - a.wins || a.name.localeCompare(b.name));
+  list.forEach((p, i) => p.rank = i && p.total === list[i - 1].total ? list[i - 1].rank : i + 1);
+  return list;
+}
+
+function renderBoard(all) {
+  const myKey = me ? keyOf(me) : "";
+  $("t-today").setAttribute("aria-selected", tab === "today");
+  $("t-all").setAttribute("aria-selected", tab === "all");
+  $("daynav").hidden = tab !== "today";
+  $("daylbl").textContent = viewDay === today ? "Today, " + dayName(viewDay) : dayName(viewDay);
+  $("next").disabled = viewDay >= today;
+  const rk = r => `<span class="rk${r === 1 ? " r1" : ""}">${r}</span>`;
+  let html;
+  if (tab === "today") {
+    const b = dayBoard(all, viewDay);
+    html = b.length ? `<table class="board"><thead><tr><th>#</th><th>Player</th><th>Total</th>${GAMES.map(g => `<th>${esc(g.name.replace("Find ", ""))}</th>`).join("")}</tr></thead><tbody>${
+      b.map(p => `<tr class="${p.key === myKey ? "me" : ""}"><td>${rk(p.rank)}</td><td class="pl">${esc(p.name)}</td><td><span class="tot">${p.total}</span></td>${
+        GAMES.map(g => p.raw[g.id] === undefined ? `<td class="g none">&ndash;</td>` : `<td class="g"><b>${p.pts[g.id]}</b><small>${esc(fmt(g, p.raw[g.id]))}</small></td>`).join("")
+      }</tr>`).join("")}</tbody></table>`
+      : `<p class="empty">${viewDay === today ? "No scores yet today. Play a game below and log it to open the board." : "Nobody played on this day."}</p>`;
+  } else {
+    const b = allTime(all);
+    html = b.length ? `<table class="board"><thead><tr><th>#</th><th>Player</th><th>Points</th><th>Days</th><th>Wins</th><th>Avg a day</th></tr></thead><tbody>${
+      b.map(p => `<tr class="${p.key === myKey ? "me" : ""}"><td>${rk(p.rank)}</td><td class="pl">${esc(p.name)}</td><td><span class="tot">${p.total.toLocaleString()}</span></td><td>${p.days}</td><td>${p.wins}</td><td>${Math.round(p.total / p.days)}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="empty">No scores yet. The all-time board fills up as you play.</p>`;
+  }
+  $("board").innerHTML = html;
+  const yb = dayBoard(all, shiftDay(today, -1));
+  $("champ").textContent = yb.length > 1 ? `Yesterday's winner: ${yb.filter(p => p.rank === 1).map(p => p.name).join(" & ")} with ${yb[0].total} points` : "";
+}
+
+function renderStatus() {
+  const n = Object.keys(pending).length, el = $("status");
+  let cls = "", txt;
+  if (mode === "solo") { txt = "On this device only"; cls = "warn"; }
+  else if (mode === "error") { txt = "Can't reach the board, showing saved scores"; cls = "bad"; }
+  else if (online && synced) { txt = n ? "Live, syncing…" : "Live"; cls = "live"; }
+  else if (mode === "connecting" && !synced) txt = "Connecting…";
+  else { txt = n ? `Offline, ${n} score${n > 1 ? "s" : ""} waiting to sync` : "Offline, showing saved scores"; cls = "warn"; }
+  el.className = "chip " + cls;
+  el.lastElementChild.textContent = txt;
+}
+
+function renderGames(all) {
+  const mine = me ? ((all[today] || {})[keyOf(me)] || {scores: {}}).scores : {};
+  const board = dayBoard(all, today);
+  $("games").innerHTML = GAMES.map(g => {
+    const v = mine[g.id];
+    return `<article class="game${v !== undefined ? " done" : ""}">
+      <div class="gt"><h3>${esc(g.name)}</h3><a class="play" href="${g.url}" target="_blank" rel="noopener">Play &#8599;</a></div>
+      <p>${esc(g.blurb)}</p><p class="rule">${esc(g.rule)}</p>
+      <form data-g="${g.id}" novalidate>
+        <label for="in-${g.id}">${esc(g.label)}</label>
+        <div class="row"><input id="in-${g.id}" inputmode="${g.id === "otto" ? "text" : "decimal"}" placeholder="${esc(g.ph)}" autocomplete="off" value="${v === undefined ? "" : esc(v === "dnf" ? g.dnf : g.id === "otto" ? fmtTime(v) : v)}"${me ? "" : " disabled"}><button class="btn"${me ? "" : " disabled"}>Save</button></div>
+        ${g.dnf ? `<button type="button" class="dnf" data-dnf="${g.id}"${me ? "" : " disabled"}>${esc(g.dnf)}</button>` : ""}
+        <p class="st" id="st-${g.id}">${statusFor(g, v, board)}</p>
+      </form></article>`;
+  }).join("");
+}
+function statusFor(g, v, board) {
+  if (!me) return "Enter your name above to log scores";
+  if (v === undefined) return "Not logged yet";
+  const k = keyOf(me), played = board.filter(p => p.raw[g.id] !== undefined);
+  const mine = board.find(p => p.key === k);
+  const pts = mine ? mine.pts[g.id] : 0;
+  const place = 1 + played.filter(p => p.pts[g.id] > pts).length;
+  return `Logged ${esc(fmt(g, v))} &middot; ${pts} pts &middot; ${ord(place)} of ${played.length}`;
+}
+function renderName() {
+  $("namebox").innerHTML = me
+    ? `<span>Logging as <b>${esc(me)}</b></span> <button class="link" id="rename">Change name</button>`
+    : `<form class="namef" id="namef"><label for="nm">Who&rsquo;s playing?</label><input id="nm" maxlength="40" placeholder="Your name" autocomplete="nickname"><button class="btn">Start</button></form>`;
+}
+function resetText() {
+  const next = Date.parse(today + "T00:00:00Z") + 864e5, left = Math.max(0, next - Date.now());
+  const h = Math.floor(left / 36e5), m = Math.floor(left % 36e5 / 6e4);
+  const at = new Date(next).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+  $("reset").textContent = `Seven daily games, one board. New day in ${h}h ${m}m (${at} your time).`;
+  $("resetnote").textContent = `The day rolls over at midnight UTC (${at} your time), when Otto, Krillocity and Noillirk reset. Use the same name every day so your points add up.`;
+}
+function render() {
+  const all = withPending();
+  renderBoard(all); renderName(); renderGames(all); renderStatus(); resetText();
+  const ban = $("banner");
+  if (mode === "solo") { ban.hidden = false; ban.textContent = "Scores are saved on this device only. To share the board with friends, add your Firebase settings at the top of this page's code (see the setup steps)."; }
+  else ban.hidden = true;
+}
+
+function parse(g, s) {
+  s = s.trim();
+  if (!s) return {clear: true};
+  if (g.dnf && /^(x|x\/6|dnf|gave up|give up)$/i.test(s)) return {v: "dnf"};
+  if (g.id === "otto") {
+    const m = s.match(/^(\d+):([0-5]?\d)$/);
+    const sec = m ? +m[1] * 60 + +m[2] : /^\d+(\.\d+)?s?$/i.test(s) ? parseFloat(s) : NaN;
+    return sec > 0 ? {v: Math.round(sec)} : {err: "Enter a time like 1:23, or seconds like 83"};
+  }
+  const n = Number(s.replace(/[,\s]/g, "").replace(/(m|pts|\/6|\/100|\/700|\/5000)$/i, ""));
+  if (!isFinite(n) || n < 0) return {err: "Enter a number"};
+  if ((g.min !== undefined && n < g.min) || (g.max !== undefined && n > g.max)) return {err: `Enter ${g.min || 0} to ${g.max.toLocaleString()}`};
+  if (g.int && !Number.isInteger(n)) return {err: "Whole numbers only"};
+  return {v: n};
+}
+function saveScore(gid, v) {
+  const d = utcDay(), k = keyOf(me);
+  if (d !== today) { today = d; viewDay = d; }
+  const cur = withPending()[d]?.[k];
+  const scores = {...(cur ? cur.scores : {})};
+  if (v === undefined) delete scores[gid]; else scores[gid] = v;
+  pending[d + "/" + k] = {name: me, scores, updated: Date.now()};
+  persist(); render(); flush();
+}
+let flushing = false;
+async function flush() {
+  if (mode === "solo") {
+    for (const [p, b] of Object.entries(pending)) { const [d, k] = p.split("/"); (days[d] = days[d] || {})[k] = b; delete pending[p]; }
+    persist(); return;
+  }
+  if (!fb || !online || flushing) return;
+  flushing = true;
+  try {
+    for (const [p, b] of Object.entries(pending)) {
+      await fb.set(fb.ref(fb.db, `${ROOT}/days/${p}`), b);
+      if (pending[p] === b) delete pending[p];
+      persist();
+    }
+  } catch (e) {
+    console.warn("Sync failed", e);
+  } finally { flushing = false; renderStatus(); }
+}
+
+async function connect() {
+  if (mode === "solo") return;
+  const v = "10.12.2", base = "https://www.gstatic.com/firebasejs/" + v;
+  const timer = setTimeout(() => { if (!synced) { mode = "offline"; renderStatus(); } }, 10000);
+  try {
+    const [app, d] = await Promise.all([import(base + "/firebase-app.js"), import(base + "/firebase-database.js")]);
+    const db = d.getDatabase(app.initializeApp(FIREBASE_CONFIG));
+    fb = {db, ref: d.ref, set: d.set};
+    d.onValue(d.ref(db, ".info/connected"), s => { online = !!s.val(); if (online && synced) mode = "live"; renderStatus(); if (online) flush(); });
+    d.onValue(d.ref(db, ROOT + "/days"), snap => {
+      clearTimeout(timer); synced = true; mode = "live";
+      days = sanitize(snap.val()); persist(); render(); flush();
+    }, err => { clearTimeout(timer); console.warn(err); mode = "error"; renderStatus(); });
+  } catch (e) {
+    clearTimeout(timer); console.warn(e); mode = "offline"; renderStatus();
+  }
+}
+
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === "namef") {
+    const n = $("nm").value.trim().replace(/\s+/g, " ").slice(0, 40);
+    if (!n) { $("nm").focus(); return; }
+    me = n; store.set("dd.name", me); render();
+    return;
+  }
+  const gid = f.dataset.g; if (!gid || !me) return;
+  const g = GAMES.find(x => x.id === gid), r = parse(g, $("in-" + gid).value);
+  if (r.err) { const st = $("st-" + gid); st.textContent = r.err; st.className = "st err"; return; }
+  saveScore(gid, r.clear ? undefined : r.v);
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.dnf && me) saveScore(t.dataset.dnf, "dnf");
+  else if (t.id === "rename") { me = ""; render(); setTimeout(() => $("nm") && $("nm").focus(), 0); }
+  else if (t.id === "t-today") { tab = "today"; render(); }
+  else if (t.id === "t-all") { tab = "all"; render(); }
+  else if (t.id === "prev") { viewDay = shiftDay(viewDay, -1); render(); }
+  else if (t.id === "next" && viewDay < today) { viewDay = shiftDay(viewDay, 1); render(); }
+  else if (t.id === "copy") copyResults(t);
+});
+function copyResults(btn) {
+  const b = dayBoard(withPending(), viewDay);
+  const text = b.length ? `Daily Dive, ${dayName(viewDay)}\n` + b.map(p => `${p.rank}. ${p.name}: ${p.total}`).join("\n") : `Daily Dive, ${dayName(viewDay)}: no scores yet`;
+  const done = ok => { btn.textContent = ok ? "Copied" : "Couldn't copy"; setTimeout(() => btn.textContent = "Copy results for the group chat", 1800); };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); else done(false);
+}
+addEventListener("online", () => flush());
+setInterval(() => {
+  const d = utcDay();
+  if (d !== today) { if (viewDay === today) viewDay = d; today = d; render(); } else resetText();
+}, 30000);
+
+render();
+connect();
+}
+</script>
+</body>
+</html>
