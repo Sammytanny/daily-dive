@@ -88,6 +88,57 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px;margin-top:12px;color:var(--mute)}
 .cols p{margin:0 0 12px;max-width:62ch}.cols b{color:var(--ink)}
 @media(max-width:600px){.chip{margin-left:0;width:100%}.namef input{width:100%}.namef{width:100%}.board td.pl{max-width:130px}}
+
+[hidden]{display:none!important}
+.pa{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pa .btn{padding:0 20px}
+.g2{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:12px;height:44px;padding:0 16px;font-weight:800;cursor:pointer}
+.g2:disabled{opacity:.4;cursor:default}
+.fo{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100vh;height:100dvh}
+.fh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(180deg,var(--sea),var(--sea2));color:var(--on)}
+.fh .x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:var(--on);font-size:20px;cursor:pointer;flex:none}
+.fh .ti{flex:1;min-width:0}
+.fh .ti b{display:block;font:800 19px/1.1 "Baloo 2",Nunito,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh .ti small{color:var(--onm);font-size:13px}
+.dots{display:flex;gap:4px;margin-top:5px}.dots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.22)}.dots i.on{background:var(--foam)}.dots i.cur{background:var(--coral)}
+.fh .fin{border:1.5px solid var(--coral);background:none;color:#fff;border-radius:999px;height:40px;padding:0 14px;font-weight:800;cursor:pointer;flex:none}
+.fs{flex:1;min-height:0;position:relative;background:var(--card)}
+.fs iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.fload{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute)}
+.fnote{margin:0;padding:6px 12px;font-size:13px;color:var(--mute);background:var(--card);border-top:1px solid var(--line);text-align:center}
+.fnote a{color:var(--coral);font-weight:800}
+.fnew{display:grid;place-items:center;padding:16px;overflow:auto}
+.fcard{max-width:420px;display:grid;gap:10px;text-align:center;justify-items:center}
+.fcard h3{font-size:28px}.fcard p{margin:0}
+.btn.big{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;font-size:18px;text-decoration:none;border-radius:14px}
+.fb{padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);display:grid;gap:6px}
+.fb label{font-weight:800;font-size:14px}.fb label .rule{font-weight:600;margin-left:6px}
+.fb .st{min-height:1.2em;margin:0}
+.fa{display:flex;gap:6px;flex-wrap:wrap}
+.fa button{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:40px;padding:0 10px;font-size:14px;font-weight:700}
+.fa button:disabled{opacity:.35;cursor:default;text-decoration:none}
+.fv{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.fi{max-width:420px;width:100%;display:grid;gap:12px}
+.fi p{margin:0;color:var(--mute)}.fi .namef input{width:100%}.fi .namef{flex-direction:column;align-items:stretch}
+.rc{width:100%;max-width:360px;color:#eafaf6;border-radius:20px;padding:16px 16px 12px;background:linear-gradient(180deg,#0d4a57,#06232b);font-family:Nunito,system-ui,sans-serif}
+.rc *{color:inherit}
+.rch{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.rch b{display:block;font:800 26px/1 "Baloo 2",Nunito,system-ui,sans-serif}
+.rch small{color:#a9d3cc;font-size:13px}
+.rcn{font:800 18px/1.1 "Baloo 2",Nunito,system-ui,sans-serif;color:#9fe6d6;text-align:right;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcl{list-style:none;margin:10px 0 0;padding:0}
+.rcl li{display:grid;grid-template-columns:1fr auto 54px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.2}
+.rcl .gs{font-weight:800;text-align:right}.rcl .gp{white-space:nowrap;text-align:right;color:#9fe6d6;font-weight:800}
+.rcl li.sk .gs,.rcl li.sk .gp{color:rgba(255,255,255,.4);font-weight:600}
+.rct{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25)}
+.rct span{font-size:13px;color:#a9d3cc}
+.rct b{background:#ff6b4a;color:#fff;border-radius:999px;padding:2px 14px;font:800 24px/1.35 "Baloo 2",sans-serif}
+.rcb{margin-top:8px;font-size:14px}.rcb h4{margin:0 0 3px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a9d3cc}
+.rcb div{display:grid;grid-template-columns:22px 1fr auto;gap:6px;padding:2px 0}.rcb div.me{font-weight:800;color:#9fe6d6}
+.rcf{margin-top:6px;font-size:11px;color:#a9d3cc;text-align:center}
+.fbt{width:100%;max-width:360px;display:grid;gap:8px}
+.fbt .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-height:720px){.rcl li{padding:4px 0}.rc{padding:12px 14px 10px}}
 </style>
 </head>
 <body>
@@ -122,6 +173,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 <main class="band">
   <div class="wrap">
     <div class="gh2"><h2>Today&rsquo;s games</h2><div id="namebox"></div></div>
+    <div class="pa" id="pabox"></div>
     <p class="note" id="banner" hidden></p>
     <div class="games" id="games"></div>
   </div>
@@ -137,6 +189,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
     </div>
   </div>
 </section>
+
+<div class="fo" id="fo" role="dialog" aria-modal="true" aria-label="Play all games" hidden></div>
 
 <script>
 {
@@ -324,7 +378,7 @@ function resetText() {
 }
 function render() {
   const all = withPending();
-  renderBoard(all); renderName(); renderGames(all); renderStatus(); resetText();
+  renderBoard(all); renderName(); renderGames(all); renderStatus(); resetText(); renderPlayAll();
   const ban = $("banner");
   if (mode === "solo") { ban.hidden = false; ban.textContent = "Scores are saved on this device only. To share the board with friends, add your Firebase settings at the top of this page's code (see the setup steps)."; }
   else ban.hidden = true;
@@ -390,6 +444,172 @@ async function connect() {
     clearTimeout(timer); console.warn(e); mode = "offline"; renderStatus();
   }
 }
+
+
+/* ---- Play all: guided flow ----
+   Games that allow framing open inside the page. Krillion (frame-ancestors 'self') and Nerdle
+   (its script breaks out of frames) open in a new tab, then the player comes back to log the score. */
+const EMBED = new Set(["otto", "krillocity", "noillirk", "chainle", "perceptle"]);
+let flow = store.get("dd.flow", null); // {day, idx}: where the player is up to today
+const fl = {view: "intro", tabbed: false};
+const FO = $("fo");
+function flowSt() { if (!flow || flow.day !== today || !(flow.idx >= 0)) flow = {day: today, idx: 0}; return flow; }
+function flowSave() { store.set("dd.flow", flow); }
+function mineScores() { return me ? ((withPending()[today] || {})[keyOf(me)] || {scores: {}}).scores : {}; }
+function nextOpen() { const s = mineScores(); for (let i = 0; i < GAMES.length; i++) if (s[GAMES[i].id] === undefined) return i; return -1; }
+function renderPlayAll() {
+  const n = Object.keys(mineScores()).length, f = flowSt();
+  const label = n >= GAMES.length ? "Play all again" : (f.idx > 0 && f.idx < GAMES.length) || n ? `Resume (game ${Math.min(f.idx, GAMES.length - 1) + 1} of ${GAMES.length})` : "Play all seven games";
+  $("pabox").innerHTML = `<button class="btn" data-f="open">${label}</button>${n ? `<button class="g2" data-f="results">My results card</button>` : ""}`;
+}
+function openFlow(view) { fl.view = view; fl.tabbed = false; flowRender(); }
+function closeFlow() { FO.hidden = true; FO.innerHTML = ""; document.body.style.overflow = ""; render(); }
+function flowRender() {
+  const f = flowSt();
+  FO.innerHTML = fl.view === "game" && f.idx < GAMES.length ? vGame() : fl.view === "results" ? vResults() : vIntro();
+  FO.hidden = false; document.body.style.overflow = "hidden";
+  const nm = FO.querySelector("#f-nm"); if (nm) nm.focus({preventScroll: true});
+}
+function vIntro() {
+  const f = flowSt(), n = Object.keys(mineScores()).length, done = f.idx >= GAMES.length;
+  let h = `<div class="fv"><div class="fi"><h2>Play all seven</h2><p>The games open one after another. After each one, type your score, or skip it. Stop any time with Finish now. Your place is saved, so you can come back later and carry on.</p>`;
+  if (!me) h += `<form class="namef" id="f-name"><label for="f-nm">Who&rsquo;s playing?</label><input id="f-nm" maxlength="40" placeholder="Your name" autocomplete="nickname"><button class="btn">Start</button></form>`;
+  else {
+    h += `<p>Playing as <b>${esc(me)}</b>.</p>`;
+    if (done) h += `<button class="btn big" data-f="results">See my results card</button><button class="g2" data-f="restart">Start again from game 1</button>`;
+    else if (f.idx > 0) h += `<button class="btn big" data-f="start">Resume at game ${f.idx + 1}</button><button class="g2" data-f="restart">Start again from game 1</button>`;
+    else h += `<button class="btn big" data-f="start">Start with ${esc(GAMES[0].name)}</button>`;
+    if (n && !done && f.idx === 0) h += `<button class="g2" data-f="results">My results card</button>`;
+  }
+  return h + `<button class="g2" data-f="close">Back to the board</button></div></div>`;
+}
+function vGame() {
+  const f = flowSt(), g = GAMES[f.idx], s = mineScores(), v = s[g.id], last = f.idx === GAMES.length - 1, emb = EMBED.has(g.id);
+  const dots = GAMES.map((x, i) => `<i class="${i === f.idx ? "cur" : s[x.id] !== undefined ? "on" : ""}"></i>`).join("");
+  const val = v === undefined ? "" : v === "dnf" ? g.dnf : g.id === "otto" ? fmtTime(v) : v;
+  const off = navigator.onLine === false ? " You look offline, so the game may not load. You can still skip it or enter a score." : "";
+  const showBar = emb || fl.tabbed || v !== undefined;
+  fl.tabbed = showBar;
+  const stage = emb
+    ? `<div class="fs"><p class="fload">Loading ${esc(g.name)}&hellip;</p><iframe src="${g.url}" title="${esc(g.name)}" allow="fullscreen; clipboard-write; autoplay" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+       <p class="fnote">Not loading or too small? <a href="${g.url}" target="_blank" rel="noopener">Open ${esc(g.name)} in a new tab &#8599;</a>.${off}</p>`
+    : `<div class="fs fnew"><div class="fcard"><h3>${esc(g.name)}</h3><p>${esc(g.blurb)}</p><p class="rule">This game can&rsquo;t open inside the page, so it opens in a new tab. Play it, then come back here.${off}</p>
+       <a class="btn big" href="${g.url}" target="_blank" rel="noopener">Open ${esc(g.name)} &#8599;</a>
+       <button class="g2" data-f="back"${showBar ? " hidden" : ""}>I&rsquo;m back, enter score</button></div></div>`;
+  return `<div class="fh"><button class="x" data-f="close" aria-label="Close, your place is saved">&times;</button>
+      <div class="ti"><b>${f.idx + 1}/${GAMES.length} &middot; ${esc(g.name)}</b><div class="dots">${dots}</div></div>
+      <button class="fin" data-f="finish">Finish now</button></div>
+    ${stage}
+    <form class="fb" id="f-score" novalidate${showBar ? "" : " hidden"}>
+      <label for="f-in">${esc(g.label)}<span class="rule">${esc(g.rule)}</span></label>
+      <div class="row"><input id="f-in" inputmode="${g.id === "otto" ? "text" : "decimal"}" placeholder="${esc(g.ph)}" autocomplete="off" value="${esc(val)}"><button class="btn">${last ? "Save &amp; finish" : "Save &amp; next"}</button></div>
+      <p class="st" id="f-st"></p>
+      <div class="fa"><button type="button" data-f="prev"${f.idx ? "" : " disabled"}>&lsaquo; Back</button>${g.dnf ? `<button type="button" data-f="dnf">${esc(g.dnf)}</button>` : ""}<button type="button" data-f="skip">${last ? "Skip &amp; finish" : "Skip"}</button></div>
+    </form>`;
+}
+function cardData() {
+  const b = dayBoard(withPending(), today), key = keyOf(me), mine = b.find(p => p.key === key), s = mineScores();
+  const rows = GAMES.map(g => { const v = s[g.id]; return {name: g.name, res: v === undefined ? "Skipped" : fmt(g, v), pts: v === undefined ? "" : String(mine ? mine.pts[g.id] : 0), skip: v === undefined}; });
+  const top = b.slice(0, 3).map(p => ({rank: p.rank, name: p.name, total: p.total, me: p.key === key}));
+  if (mine && mine.rank > 3) top.push({rank: mine.rank, name: mine.name, total: mine.total, me: true});
+  return {date: dayName(today) + " " + today.slice(0, 4), name: me, rows, total: mine ? mine.total : 0, played: Object.keys(s).length, top, players: b.length};
+}
+function vResults() {
+  if (!me) return vIntro();
+  const d = cardData(), left = GAMES.length - d.played;
+  const lb = d.top.length ? d.top.map(p => `<div class="${p.me ? "me" : ""}"><span>${p.rank}</span><span>${esc(p.name)}</span><span>${p.total}</span></div>`).join("") : `<div><span></span><span>No scores yet</span><span></span></div>`;
+  return `<div class="fv"><div class="rc" id="rc">
+    <div class="rch"><div><b>Daily Dive</b><small>${esc(d.date)}</small></div><div class="rcn">${esc(d.name)}</div></div>
+    <ul class="rcl">${d.rows.map(r => `<li class="${r.skip ? "sk" : ""}"><span>${esc(r.name)}</span><span class="gs">${esc(r.res)}</span><span class="gp">${r.pts === "" ? "&ndash;" : r.pts + " pts"}</span></li>`).join("")}</ul>
+    <div class="rct"><span>${d.played} of ${GAMES.length} played</span><b>${d.total}<small style="font-size:13px;font-weight:700"> / ${GAMES.length * 100}</small></b></div>
+    <div class="rcb"><h4>Today&rsquo;s board &middot; ${d.players} player${d.players === 1 ? "" : "s"}</h4>${lb}</div>
+    <div class="rcf">${esc(location.host || "Daily Dive")}</div></div>
+    <div class="fbt"><button class="btn" data-f="img" id="f-img">Save as image</button>
+      <div class="two">${left ? `<button class="g2" data-f="cont">Keep playing</button>` : `<button class="g2" data-f="restart">Play again</button>`}<button class="g2" data-f="close">Back to board</button></div></div></div>`;
+}
+async function drawCard(d) {
+  try { await Promise.race([Promise.all([document.fonts.load('800 26px "Baloo 2"'), document.fonts.load('700 15px Nunito')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+  const W = 390, n = d.top.length || 1, H = 98 + 8 + GAMES.length * 36 + 14 + 54 + 14 + 22 + n * 24 + 14 + 26, S = 3;
+  const c = document.createElement("canvas"); c.width = W * S; c.height = H * S;
+  const x = c.getContext("2d"); x.scale(S, S);
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0d4a57"); g.addColorStop(1, "#06232b");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const B = '"Baloo 2", Nunito, system-ui, sans-serif', N = 'Nunito, system-ui, sans-serif', P = 22;
+  const txt = (t, px, y, font, color, align, w) => { x.font = font; x.fillStyle = color; x.textAlign = align; x.fillText(w ? fit(t, font, w) : t, px, y); };
+  const fit = (t, font, w) => { x.font = font; if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + "…").width > w) t = t.slice(0, -1); return t + "…"; };
+  txt("Daily Dive", P, 46, `800 32px ${B}`, "#eafaf6", "left");
+  txt(d.date, P, 68, `600 13px ${N}`, "#a9d3cc", "left");
+  txt(d.name, W - P, 46, `800 20px ${B}`, "#9fe6d6", "right", 180);
+  let y = 98;
+  d.rows.forEach(r => {
+    x.fillStyle = "rgba(255,255,255,.12)"; x.fillRect(P, y, W - 2 * P, 1);
+    txt(r.name, P, y + 24, `700 15px ${N}`, "#eafaf6", "left", 130);
+    txt(r.res, W - P - 66, y + 24, `800 15px ${N}`, r.skip ? "rgba(255,255,255,.45)" : "#eafaf6", "right", 130);
+    txt(r.pts === "" ? "–" : r.pts + " pts", W - P, y + 24, `800 14px ${N}`, r.skip ? "rgba(255,255,255,.4)" : "#9fe6d6", "right");
+    y += 36;
+  });
+  x.fillStyle = "rgba(255,255,255,.25)"; x.fillRect(P, y + 6, W - 2 * P, 1); y += 14;
+  txt(`${d.played} of ${GAMES.length} played`, P, y + 32, `600 13px ${N}`, "#a9d3cc", "left");
+  const tt = String(d.total), sub = ` / ${GAMES.length * 100}`;
+  x.font = `800 26px ${B}`; const w1 = x.measureText(tt).width; x.font = `700 13px ${N}`; const w2 = x.measureText(sub).width, pw = w1 + w2 + 28;
+  x.fillStyle = "#ff6b4a"; x.beginPath(); x.roundRect ? x.roundRect(W - P - pw, y + 8, pw, 38, 19) : x.rect(W - P - pw, y + 8, pw, 38); x.fill();
+  txt(tt, W - P - pw + 14, y + 36, `800 26px ${B}`, "#fff", "left"); txt(sub, W - P - pw + 14 + w1, y + 36, `700 13px ${N}`, "#fff", "left");
+  y += 54 + 14;
+  txt(`TODAY'S BOARD · ${d.players} PLAYER${d.players === 1 ? "" : "S"}`, P, y + 8, `800 11px ${N}`, "#a9d3cc", "left"); y += 22;
+  (d.top.length ? d.top : [{rank: "", name: "No scores yet", total: "", me: false}]).forEach(p => {
+    const col = p.me ? "#9fe6d6" : "#eafaf6", wt = p.me ? 800 : 600;
+    txt(String(p.rank), P, y + 14, `${wt} 14px ${N}`, col, "left"); txt(p.name, P + 26, y + 14, `${wt} 14px ${N}`, col, "left", 240); txt(String(p.total), W - P, y + 14, `${wt} 14px ${N}`, col, "right"); y += 24;
+  });
+  txt(location.host || "Daily Dive", W / 2, H - 12, `600 11px ${N}`, "#a9d3cc", "center");
+  return c;
+}
+async function saveImage(btn) {
+  const label = btn.textContent; btn.disabled = true; btn.textContent = "Making image…";
+  try {
+    const c = await drawCard(cardData()), blob = await new Promise(r => c.toBlob(r, "image/png"));
+    const name = `daily-dive-${today}.png`, file = new File([blob], name, {type: "image/png"});
+    if (navigator.canShare && navigator.canShare({files: [file]})) {
+      try { await navigator.share({files: [file], title: "Daily Dive"}); btn.textContent = "Shared"; } catch (e) { btn.textContent = e && e.name === "AbortError" ? label : "Couldn't share"; }
+    } else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000); btn.textContent = "Saved to your downloads";
+    }
+  } catch (e) { console.warn(e); btn.textContent = "Couldn't make the image"; }
+  setTimeout(() => { btn.disabled = false; btn.textContent = label; }, 2200);
+}
+function advance() { const f = flowSt(); f.idx++; flowSave(); fl.tabbed = false; fl.view = f.idx >= GAMES.length ? "results" : "game"; flowRender(); }
+FO.addEventListener("submit", e => {
+  e.preventDefault();
+  if (e.target.id === "f-name") {
+    const n = $("f-nm").value.trim().replace(/\s+/g, " ").slice(0, 40);
+    if (!n) { $("f-nm").focus(); return; }
+    me = n; store.set("dd.name", me); render(); flowRender();
+  } else if (e.target.id === "f-score") {
+    const g = GAMES[flowSt().idx], r = parse(g, $("f-in").value), st = $("f-st");
+    if (r.clear || r.err) { st.textContent = r.err || "Type your score, or tap Skip."; st.className = "st err"; return; }
+    saveScore(g.id, r.v); advance();
+  }
+});
+FO.addEventListener("click", e => {
+  const t = e.target.closest("[data-f]"); if (!t) return;
+  const a = t.dataset.f, f = flowSt();
+  if (a === "close") closeFlow();
+  else if (a === "start") { fl.view = "game"; fl.tabbed = false; flowRender(); }
+  else if (a === "restart") { f.idx = 0; flowSave(); fl.view = "game"; fl.tabbed = false; flowRender(); }
+  else if (a === "cont") { const i = nextOpen(); f.idx = i < 0 ? 0 : i; flowSave(); fl.view = "game"; fl.tabbed = false; flowRender(); }
+  else if (a === "finish" || a === "results") openFlow("results");
+  else if (a === "prev") { f.idx = Math.max(0, f.idx - 1); flowSave(); fl.tabbed = false; flowRender(); }
+  else if (a === "skip") advance();
+  else if (a === "dnf") { saveScore(GAMES[f.idx].id, "dnf"); advance(); }
+  else if (a === "back") { fl.tabbed = true; t.hidden = true; const fm = $("f-score"); fm.hidden = false; $("f-in").focus(); }
+  else if (a === "img") saveImage(t);
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("#pabox [data-f]"); if (!t) return;
+  if (!me) { fl.view = "intro"; flowRender(); return; }
+  if (t.dataset.f === "results") openFlow("results"); else openFlow("intro");
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && !FO.hidden) closeFlow(); });
 
 document.addEventListener("submit", e => {
   e.preventDefault();
